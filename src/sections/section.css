@@ -14,6 +14,7 @@
   position: relative;
   overflow: hidden;
   margin-top: 50px;
+  margin-bottom: -495px;
 }
 
 /* Center content (heading + button) */
@@ -162,3 +163,205 @@
     transform: rotate(360deg);
   }
 }
+
+/* -------------------- overlapping cards */
+
+.cards-wrapper {
+  position: relative;
+  height: 300vh; /* enough space to scroll */
+  background: #f9f9f9;
+  padding: 50px;
+}
+
+.card {
+  position: sticky;
+  top: 80px; /* fixed point where overlap starts */
+  margin: 0 auto 40px;
+  width: 70%;
+  padding: 40px;
+  background: #fff;
+  border-radius: 20px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+  transition: transform 0.4s ease;
+}
+
+.cards-wrapper h1{
+  font-size: 42px;
+  font-weight: 700;
+  line-height: 1.2;
+  color: #111;
+  padding: 10px 100px 40px 100px;
+}
+
+
+.card1 {
+  display: flex;
+  flex-direction: row;
+  z-index: 1;
+}
+.card h1{
+  text-align: start;
+  padding: 20px 40px;
+}
+.card p{
+  text-align: start;
+  padding: 0 0 0 40px;
+  color: #706f6f;
+  font-weight: 500;
+}
+
+.tag-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 10px;
+  margin-right: 10px;
+  padding: 8px 14px;
+  border: none;
+  border-radius: 999px; 
+  background: #f2f2f2;
+  color: #222;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+.tag-btn:hover {
+  background: #e8e8e8;
+}
+
+.icon {
+  background: #391459;
+  color: #fff;
+  font-size: 12px;
+  border-radius: 50%;
+  padding: 2px 5px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+
+.card2 {
+  z-index: 2;
+  display: flex;
+  flex-direction: row;
+}
+.card3 {
+  z-index: 3;
+  display: flex;
+  flex-direction: row;
+}
+
+.card:hover {
+  transform: scale(1.02);
+}
+
+
+/* ------------------- gallery vertical scroll */
+
+/* Wrapper */
+.gallery-wrapper {
+  padding: 40px;
+  background: #fff;
+  overflow: hidden;
+}
+
+/* Heading */
+.heading {
+  margin-bottom: 40px;
+  position: relative;
+}
+
+.sub-title {
+  text-transform: uppercase;
+  font-size: 14px;
+  letter-spacing: 2px;
+  color: #666;
+  margin-bottom: 10px;
+}
+
+.heading h1 {
+  font-size: 42px;
+  font-weight: 700;
+  line-height: 1.2;
+  color: #111;
+}
+
+.heading h1 span {
+  font-style: italic;
+  font-weight: 400;
+}
+
+.social-icons {
+  margin-top: 15px;
+}
+
+.social-icons button {
+  border: 1px solid #ccc;
+  background: transparent;
+  border-radius: 8px;
+  padding: 6px 12px;
+  margin-right: 8px;
+  cursor: pointer;
+}
+
+/* Gallery */
+.gallery-container {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 15px;
+  height: 200vh;
+  overflow: hidden;
+}
+
+/* Columns */
+.column {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+/* Image Box */
+.img-box {
+  border-radius: 15px;
+  overflow: hidden;
+  position: relative;
+  box-shadow: 0 8px 20px rgba(255, 255, 255, 0.6); /* Whitish shadow */
+}
+
+.img-box img {
+  width: 100%;
+  border-radius: 15px;
+  display: block;
+  object-fit: cover;
+}
+
+/* Animations */
+.scroll-up {
+  animation: scrollUp 20s linear infinite;
+}
+
+.scroll-down {
+  animation: scrollDown 20s linear infinite;
+}
+
+@keyframes scrollUp {
+  0% {
+    transform: translateY(0);
+  }
+  100% {
+    transform: translateY(-50%);
+  }
+}
+
+@keyframes scrollDown {
+  0% {
+    transform: translateY(-50%);
+  }
+  100% {
+    transform: translateY(0);
+  }
+}
+
